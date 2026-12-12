@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jabez — Minimalist Creative Developer Portfolio</title>
+    <meta name="description" content="Portfolio minimalis, elegan, dan profesional untuk pengembang kreatif.">
+    <!-- Google Fonts: Space Grotesk & Archivo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --color-primary: #2563EB;
+            --color-on-primary: #FFFFFF;
+            --color-secondary: #7C3AED;
+            --color-on-secondary: #FFFFFF;
+            --color-accent: #EC4899;
+            --color-on-accent: #000000;
+            --color-background: #0F172A;
+            --color-foreground: #F8FAFC;
+            --color-card: #111827;
+            --color-card-foreground: #F8FAFC;
+            --color-muted: #1E293B;
+            --color-muted-foreground: #CBD5E1;
+            --color-border: #334155;
+            --color-ring: #2563EB;
+            --font-sans: 'Space Grotesk', 'Archivo', sans-serif;
+            --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-background);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary);
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-foreground);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-muted-foreground);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--color-foreground);
+        }
+
+        .nav-cta {
+            background: var(--color-foreground);
+            color: var(--color-background);
+            padding: 0.6rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--color-accent);
+            color: var(--color-on-accent);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-foreground);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px 0;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-muted);
+            border: 1px solid var(--color-border);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-muted-foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge i {
+            width: 16px;
+            height: 16px;
+            color: var(--color-accent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--color-muted-foreground);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .hero p {
+                margin: 0 auto 2.5rem auto;
+            }
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 968px) {
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-on-primary);
+            padding: 0.85rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--color-muted);
+            color: var(--color-foreground);
+            border: 1px solid var(--color-border);
+            padding: 0.85rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-border);
+            transform: translateY(-2px);
+        }
+
+        .hero-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            pointer-events: none;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-on-primary);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card p {
+            font-size: 0.95rem;
+            color: var(--color-muted-foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: var(--color-muted);
+            border: 1px solid var(--color-border);
+            color: var(--color-muted-foreground);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Section Header */
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--color-muted-foreground);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* Problem & Solution Overview */
+        .overview-section {
+            padding: 100px 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .overview-box {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .overview-box:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+        }
+
+        .overview-box .icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--color-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        .overview-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .overview-box p {
+            color: var(--color-muted-foreground);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio / Projects Section */
+        .projects-section {
+            padding: 100px 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        @media (max-width: 968px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 240px;
+            background: var(--color-muted);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.03);
+        }
+
+        .project-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-content h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-content p {
+            color: var(--color-muted-foreground);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--color-border);
+            padding-top: 1.25rem;
+        }
+
+        .project-link {
+            color: var(--color-foreground);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-smooth);
+        }
+
+        .project-link:hover {
+            color: var(--color-primary);
+        }
+
+        /* Testimonials Carousel Section */
+        .testimonials-section {
+            padding: 100px 0;
+            border-top: 1px solid var(--color-border);
+            background: linear-gradient(to bottom, var(--color-background), var(--color-muted));
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .testimonial-slide {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonial-quote {
+            font-size: 1.25rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: var(--color-foreground);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .author-info h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--color-muted-foreground);
+        }
+
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            padding-top: 1.5rem;
+        }
+
+        .carousel-btns {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .carousel-btn {
+            background: var(--color-muted);
+            border: 1px solid var(--color-border);
+            color: var(--color-foreground);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .carousel-btn:hover {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .carousel-indicator {
+            font-size: 0.9rem;
+            color: var(--color-muted-foreground);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(124, 58, 237, 0.15));
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-box p {
+            color: var(--color-muted-foreground);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 0;
+            background: #090d16;
+            color: var(--color-muted-foreground);
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--color-muted-foreground);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-links a:hover {
+            color: var(--color-foreground);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <i data-lucide="code-2" style="color: var(--color-primary);"></i>
+                <span>Jabez</span>.dev
+            </a>
+            <ul class="nav-links">
+                <li><a href="#overview">Tentang</a></li>
+                <li><a href="#projects">Portofolio</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Mari Kolaborasi</a>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <i data-lucide="sparkles"></i>
+                    <span>Available for Select Projects & Freelance</span>
+                </div>
+                <h1>Membangun Pengalaman Digital yang <span>Elegan & Presisi</span></h1>
+                <p>Halo, Tuan Jabez di sini. Kreator & Full-Stack Developer yang memadukan desain minimalis bersih dengan performa rekayasa mutakhir.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">
+                        Lihat Portofolio <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        Hubungi Saya
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-card">
+                    <div class="profile-avatar">JB</div>
+                    <h3>Jabez</h3>
+                    <p>Creative Developer & System Architect dengan fokus pada kesederhanaan estetika fungsional.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">React / Next.js</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">UI/UX Craft</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement & Solution Overview -->
+    <section id="overview" class="overview-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pendekatan & Keahlian</h2>
+                <p>Bagaimana saya menyelesaikan tantangan kompleks menjadi antarmuka yang intuitif dan cepat.</p>
+            </div>
+            <div class="overview-grid">
+                <div class="overview-box">
+                    <div class="icon-wrap">
+                        <i data-lucide="layers"></i>
+                    </div>
+                    <h3>Arsitektur Skalabel</h3>
+                    <p>Merancang struktur kode yang modular, bersih, mudah dirawat, dan siap berkembang seiring pertumbuhan bisnis Anda tanpa mengorbankan kecepatan.</p>
+                </div>
+                <div class="overview-box">
+                    <div class="icon-wrap">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3>Performa & Interaksi 60FPS</h3>
+                    <p>Setiap animasi dan transisi dirancang halus dengan perhatian penuh pada pengalaman pengguna, kontras aksesibilitas, dan waktu muat instan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Portofolio Unggulan</h2>
+                <p>Kumpulan karya terpelihara yang mencerminkan standar estetika dan fungsionalitas tertinggi.</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Fintech Dashboard UI" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3>Nexus Analytics Dashboard</h3>
+                        <p>Platform analitik finansial real-time dengan visualisasi data interaktif, mode gelap penuh, dan arsitektur komponen modular.</p>
+                        <div class="project-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Tailwind</span>
+                                <span class="tech-tag">D3.js</span>
+                            </div>
+                            <a href="#contact" class="project-link">
+                                Detail <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Creative Agency Studio" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3>Aether Creative Studio</h3>
+                        <p>Landing page imersif untuk agensi kreatif dengan transisi halaman halus, tipografi kustom, dan optimasi performa sempurna.</p>
+                        <div class="project-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">Next.js</span>
+                                <span class="tech-tag">Framer Motion</span>
+                                <span class="tech-tag">CSS Grid</span>
+                            </div>
+                            <a href="#contact" class="project-link">
+                                Detail <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <h2>Testimoni Klien</h2>
+                <p>Apa kata mereka yang telah berkolaborasi langsung bersama saya.</p>
+            </div>
+            <div class="carousel-container" tabindex="0" aria-label="Testimonials Carousel">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide active" id="slide-0">
+                    <p class="testimonial-quote">"Jabez memiliki standar kualitas luar biasa. Platform yang kami bangun selesai tepat waktu dengan performa di atas ekspektasi dan estetika yang sangat berkelas."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div class="author-info">
+                            <h4>Aldo Rezaldi</h4>
+                            <p>CTO, Nexus Technologies</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="testimonial-slide" id="slide-1">
+                    <p class="testimonial-quote">"Pengerjaan yang sangat teliti, komunikasi profesional, dan pemahaman UI/UX yang mendalam membuat kolaborasi bersama Jabez menjadi pengalaman terbaik bagi tim kami."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DN</div>
+                        <div class="author-info">
+                            <h4>Dian Nugraha</h4>
+                            <p>Lead Product Designer, Aether Studio</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="testimonial-slide" id="slide-2">
+                    <p class="testimonial-quote">"Kode bersih dan terstruktur rapi. Sangat merekomendasikan Jabez bagi siapa pun yang membutuhkan developer profesional berstandar tinggi."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Rian Santoso</h4>
+                            <p>Founder, Solusi Digital Nusantara</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="carousel-controls">
+                    <div class="carousel-indicator" id="carousel-indicator" aria-live="polite">Slide 1 dari 3</div>
+                    <div class="carousel-btns">
+                        <button class="carousel-btn" id="prev-btn" aria-label="Previous Slide">
+                            <i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i>
+                        </button>
+                        <button class="carousel-btn" id="next-btn" aria-label="Next Slide">
+                            <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Mari Wujudkan Ide Anda Menjadi Karya Nyata</h2>
+                <p>Punya proyek menarik atau butuh partner pengembangan digital yang handal? Hubungi saya sekarang.</p>
+                <a href="https://wa.me/62895384441519" target="_blank" class="btn-primary" style="font-size: 1.05rem; padding: 1rem 2.25rem;">
+                    <i data-lucide="message-square" style="width: 20px; height: 20px;"></i> Hubungi via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Jabez. Hak Cipta Dilindungi.</p>
+            <div class="social-links">
+                <a href="https://github.com" target="_blank" aria-label="GitHub"><i data-lucide="github" style="width: 20px; height: 20px;"></i></a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i data-lucide="linkedin" style="width: 20px; height: 20px;"></i></a>
+                <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i data-lucide="twitter" style="width: 20px; height: 20px;"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icon Initialization -->
+    <script>
+        lucide.createIcons();
+
+        // Testimonial Carousel Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const indicator = document.getElementById('carousel-indicator');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            indicator.textContent = `Slide ${index + 1} dari ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            nextSlide();
+            resetTimer();
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            prevSlide();
+            resetTimer();
+        });
+
+        function startTimer() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            startTimer();
+        }
+
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        carouselContainer.addEventListener('mouseleave', startTimer);
+
+        startTimer();
+    </script>
+</body>
+</html>
